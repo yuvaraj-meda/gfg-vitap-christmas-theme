@@ -1,0 +1,724 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "slug": "santas-winter-geekathon",
+      "title": "Santa's Winter Geekathon",
+      "subtitle": "24-Hour Festive Build Sprint",
+      "description": "Our signature Christmas edition hackathon at VIT-AP. Ship AI, WebGL, Systems, or Civic-Tech builds through the snowy night with mentorship, cocoa bars, swag drops, and prizes for the sharpest engineering craft.",
+      "category": "Hackathon",
+      "date_label": "Dec 27 \u2013 28, 2026",
+      "month_short": "DEC",
+      "day_num": "27",
+      "venue": "AB-2 Innovation Auditorium",
+      "capacity": 220,
+      "image": "./assets/gallery/home-1.jpg",
+      "featured": true,
+      "status": "upcoming",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 220
+    },
+    {
+      "id": 2,
+      "slug": "geeks-placement-assessment",
+      "title": "Geeks Placement Assessment Test",
+      "subtitle": "Mock OA & Live Editorial",
+      "description": "Benchmark your DSA, CS fundamentals, and timed problem-solving against real product-company assessments. Includes a post-contest walkthrough by placed seniors and personalized roadmap sheets.",
+      "category": "Contest",
+      "date_label": "Oct 8",
+      "month_short": "OCT",
+      "day_num": "08",
+      "venue": "CB-G09 Computer Lab",
+      "capacity": 180,
+      "image": "./assets/gallery/1.jpg",
+      "featured": false,
+      "status": "upcoming",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 180
+    },
+    {
+      "id": 3,
+      "slug": "roadmap-to-dsa-webinar",
+      "title": "Roadmap to DSA Webinar",
+      "subtitle": "Zero-to-Hero Interview Prep",
+      "description": "A structured deep dive into arrays, graphs, dynamic programming, and daily consistency rituals\u2014tailored around the GeeksforGeeks 100 Days of DSA challenge for VIT-AP students.",
+      "category": "Workshop",
+      "date_label": "Aug 12",
+      "month_short": "AUG",
+      "day_num": "12",
+      "venue": "Newton Hall & Online",
+      "capacity": 260,
+      "image": "./assets/gallery/2.jpg",
+      "featured": false,
+      "status": "upcoming",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 260
+    },
+    {
+      "id": 4,
+      "slug": "neel-shah-session",
+      "title": "Neel Shah Keynote Session",
+      "subtitle": "Industry Engineering Fireside",
+      "description": "An interactive keynote and Q&A unpacking scalable backend design, open-source portfolios, and breaking into high-bar software engineering roles straight out of college.",
+      "category": "Keynote",
+      "date_label": "Oct 27",
+      "month_short": "OCT",
+      "day_num": "27",
+      "venue": "AB-1 Seminar Hall",
+      "capacity": 200,
+      "image": "./assets/gallery/3.jpg",
+      "featured": false,
+      "status": "upcoming",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 200
+    },
+    {
+      "id": 5,
+      "slug": "freshmen-induction",
+      "title": "Freshmen Induction",
+      "subtitle": "Welcome to the Chapter",
+      "description": "Meet the leads, discover every wing of GeeksforGeeks VIT-AP, join study pods, and claim your starter kit of curated coding tracks, Discord channels, and campus events.",
+      "category": "Community",
+      "date_label": "Sep 28",
+      "month_short": "SEP",
+      "day_num": "28",
+      "venue": "Central Block Amphitheatre",
+      "capacity": 300,
+      "image": "./assets/gallery/4.jpg",
+      "featured": false,
+      "status": "upcoming",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 300
+    },
+    {
+      "id": 6,
+      "slug": "hacktoberfest-00001",
+      "title": "Hacktoberfest 00001",
+      "subtitle": "Open-Source PR Sprint",
+      "description": "From your very first git fork to merged pull requests. Collaborate on real GFGVITAP repositories, review peers' code, and earn contributor badges during our annual open-source kickoff.",
+      "category": "Open Source",
+      "date_label": "Jul 21",
+      "month_short": "JUL",
+      "day_num": "21",
+      "venue": "Innovation Hub Studio",
+      "capacity": 160,
+      "image": "./assets/gallery/5.jpg",
+      "featured": false,
+      "status": "past",
+      "created_at": "2026-12-30T02:39:49+00:00",
+      "registered": 0,
+      "seats_left": 160
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "name": "Mehenaaz Shaik",
+      "role": "Technology Lead",
+      "department": "Technology",
+      "is_lead": true,
+      "email": "",
+      "photo": "./assets/team/mine - Shaik Mehenaaz.png",
+      "linkedin": "",
+      "github": "",
+      "instagram": "",
+      "bio": "Leading the engineering wing of GFG VIT-AP\u2014architecting chapter platforms, technical workshops, and peer coding initiatives.",
+      "skills": [
+        "Full Stack",
+        "Systems",
+        "Leadership",
+        "DSA"
+      ],
+      "contributions": 12,
+      "projects": 6,
+      "experience_months": 18
+    },
+    {
+      "id": 2,
+      "name": "Kashish Goel",
+      "role": "Technology Co-Lead",
+      "department": "Technology",
+      "is_lead": true,
+      "email": "",
+      "photo": "./assets/team/Screenshot 2023-09-23 215915 - KASHISH 22BCE8559.png",
+      "linkedin": "",
+      "github": "",
+      "instagram": "",
+      "bio": "Driving hands-on web development, open-source mentoring, and collaborative build nights across the student chapter.",
+      "skills": [
+        "Frontend",
+        "Open Source",
+        "Python",
+        "Mentoring"
+      ],
+      "contributions": 9,
+      "projects": 5,
+      "experience_months": 14
+    },
+    {
+      "id": 3,
+      "name": "Ketaki Jain",
+      "role": "Content Co-Lead",
+      "department": "Content",
+      "is_lead": true,
+      "email": "",
+      "photo": "./assets/team/IMG_20231107_220719 - KETAKI JAIN 22BCE8308.jpg",
+      "linkedin": "",
+      "github": "",
+      "instagram": "",
+      "bio": "Shaping editorial voice, technical newsletters, and crisp problem-solving explainers for the VIT-AP developer community.",
+      "skills": [
+        "Technical Writing",
+        "Editorial",
+        "Storytelling",
+        "Research"
+      ],
+      "contributions": 8,
+      "projects": 4,
+      "experience_months": 12
+    },
+    {
+      "id": 4,
+      "name": "Rishika Ghosh",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "rishikaghosh04@gmail.com",
+      "photo": "./assets/team/Rishika Ghosh.jpg",
+      "linkedin": "https://www.linkedin.com/in/rishika-ghosh-7345a4293?trk=contact-info",
+      "github": "https://github.com/WiseOwl04",
+      "instagram": "https://instagram.com/wise.owl04",
+      "bio": "From Kolkata, blending C/C++ and Python fluency with illustration, visual detail, and creative problem solving. Loves trekking, baking, ukulele, and table tennis.",
+      "skills": [
+        "C",
+        "C++",
+        "Python",
+        "Visual Design",
+        "Event Thinking"
+      ],
+      "contributions": 14,
+      "projects": 8,
+      "experience_months": 6
+    },
+    {
+      "id": 19,
+      "name": "Usaid Ajmal Mohamed",
+      "role": "Marketing Manager",
+      "department": "Marketing",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Usaid Ajmal Mohamed.jpg",
+      "linkedin": "https://www.linkedin.com/in/usaid-ajmal-arayilakath-mohamed-2a7a821b5",
+      "github": "https://github.com/Usaid-Ajmal",
+      "instagram": "https://www.instagram.com/senpait6/",
+      "bio": "Creative problem-solver combining Java and frontend engineering with sharp outreach strategy across 10 shipped projects.",
+      "skills": [
+        "Java",
+        "Frontend",
+        "Campaigns",
+        "Outreach"
+      ],
+      "contributions": 6,
+      "projects": 10,
+      "experience_months": 3
+    },
+    {
+      "id": 5,
+      "name": "Praneetha Eati",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "praneeta.22bce20164@vitapstudent.ac.in",
+      "photo": "./assets/team/Praneetha Eati.jpg",
+      "linkedin": "https://www.linkedin.com/in/praneeta-eati-778463288",
+      "github": "https://github.com/praneetaeati",
+      "instagram": "https://instagram.com/praneeta_eati",
+      "bio": "CSE sophomore from Vizag crafting posters, brand logos, and responsive web interfaces while balancing Python, Java, and sketching.",
+      "skills": [
+        "Graphic Design",
+        "Video Editing",
+        "Web Dev",
+        "Python",
+        "Java"
+      ],
+      "contributions": 5,
+      "projects": 6,
+      "experience_months": 11
+    },
+    {
+      "id": 13,
+      "name": "Vinod Kumar Pagadala",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "vinod.22bce8419@vitapstudent.ac.in",
+      "photo": "./assets/team/Vinod kumar pagadala.JPG",
+      "linkedin": "https://www.linkedin.com/in/vinod-pagadala-0ab7a3275/",
+      "github": "https://github.com/Vinod-9989",
+      "instagram": "https://www.instagram.com/vinod99899",
+      "bio": "CSE undergrad from Hyderabad pairing MUN-honed communication skills with Python, Java, and disciplined on-ground execution.",
+      "skills": [
+        "Python",
+        "Java",
+        "Public Speaking",
+        "Operations"
+      ],
+      "contributions": 5,
+      "projects": 6,
+      "experience_months": 4
+    },
+    {
+      "id": 14,
+      "name": "Aryan Lunia",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "aryan.22bce8809@vitapstudent.ac.in",
+      "photo": "./assets/team/Aryan Lunia.jpg",
+      "linkedin": "https://www.linkedin.com/in/aryan-lunia-88a347248",
+      "github": "https://github.com/aryanjain2207",
+      "instagram": "https://instagram.com/itz_aryan2207",
+      "bio": "Aspiring full-stack developer who loves hosting energetic stage sessions, coordinating teams, and playing guitar.",
+      "skills": [
+        "Hosting",
+        "Team Management",
+        "HTML",
+        "CSS",
+        "Full Stack"
+      ],
+      "contributions": 4,
+      "projects": 2,
+      "experience_months": 3
+    },
+    {
+      "id": 20,
+      "name": "Somu Preethi Deekshita",
+      "role": "Marketing Manager",
+      "department": "Marketing",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Somu Preethi Deekshita.jpg",
+      "linkedin": "https://www.linkedin.com/in/somu-preethi-deekshita-302b26246",
+      "github": "https://github.com/deekshithasomu",
+      "instagram": "https://instagram.com/deekshii_somu",
+      "bio": "Energetic communicator pairing coding, design sensibility, and persuasive outreach to grow chapter participation.",
+      "skills": [
+        "Outreach",
+        "Coding",
+        "Design",
+        "Communication"
+      ],
+      "contributions": 3,
+      "projects": 3,
+      "experience_months": 1
+    },
+    {
+      "id": 8,
+      "name": "Anurag Siliveri",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "anuragsiliveri@gmail.com",
+      "photo": "./assets/team/Anurag Siliveri.jpg",
+      "linkedin": "https://www.linkedin.com/in/anurag-siliveri-491357272",
+      "github": "https://github.com/Anuragsiliveri",
+      "instagram": "https://instagram.com/anuragsiliveri_001",
+      "bio": "Visual storyteller specializing in photography, video editing, and sharp visual framing for campus tech showcases.",
+      "skills": [
+        "Photography",
+        "Video Editing",
+        "Gaming",
+        "Visuals"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 1
+    },
+    {
+      "id": 16,
+      "name": "Dhruv Agarwal",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "dhruv.22bce8528@vitapstudent.ac.in",
+      "photo": "./assets/team/Dhruv Agarwal.jpg",
+      "linkedin": "https://www.linkedin.com/in/dhruv-agarwal-1b256a274",
+      "github": "https://github.com/dhruv307",
+      "instagram": "https://www.instagram.com/dhruv__374/",
+      "bio": "Driven engineering student blending public speaking, research, and resilient logistics to run seamless campus programs.",
+      "skills": [
+        "Leadership",
+        "Public Speaking",
+        "Research",
+        "Operations"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 1
+    },
+    {
+      "id": 15,
+      "name": "Estasiddhi Karthik",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "karthik.22bce7997@vitapstudent.ac.in",
+      "photo": "./assets/team/Estasiddhi Karthik.jpg",
+      "linkedin": "https://www.linkedin.com/in/karthik-estasiddhi-b96b37259",
+      "github": "https://github.com/KarthikEstasiddhi",
+      "instagram": "https://instagram.com/karthik_estasiddhi",
+      "bio": "Exploring Data Analytics inside CSE while curating memorable, high-signal technical events and workshops.",
+      "skills": [
+        "Data Analytics",
+        "Event Curation",
+        "Community",
+        "Strategy"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 3
+    },
+    {
+      "id": 6,
+      "name": "Harshangi Jindal",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "harshangi.22bce7505@vitapstudent.ac.in",
+      "photo": "./assets/team/Harshangi Jindal.jpg",
+      "linkedin": "https://www.linkedin.com/in/harshangi-jindal-34594224a",
+      "github": "https://github.com/Harshangi56",
+      "instagram": "https://instagram.com/harshangijindal_563_",
+      "bio": "UI/UX enthusiast from Ludhiana combining Java and Python foundations with mandala art, theatre, and crisp interface craft.",
+      "skills": [
+        "UI/UX",
+        "Java",
+        "Python",
+        "Art Direction"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 3
+    },
+    {
+      "id": 22,
+      "name": "Jagannadham Karthik",
+      "role": "Marketing Manager",
+      "department": "Marketing",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Jagannadham Karthik.jpg",
+      "linkedin": "https://www.linkedin.com/in/jagannadham-karthik-a2426a26b",
+      "github": "https://github.com/Karthik14241424",
+      "instagram": "https://instagram.com/shadow_king__1424",
+      "bio": "Artist, writer, and attentive listener crafting authentic stories and visual narratives for GFG VIT-AP announcements.",
+      "skills": [
+        "Writing",
+        "Illustration",
+        "Storytelling",
+        "Community"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 1
+    },
+    {
+      "id": 23,
+      "name": "Keepudi Hemanth",
+      "role": "Marketing Manager",
+      "department": "Marketing",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Keepudi Hemanth.jpg",
+      "linkedin": "https://www.linkedin.com/in/hemanth-keepudi-184075265",
+      "github": "https://github.com/Hem10101",
+      "instagram": "https://instagram.com/hem_01210",
+      "bio": "Brings positive momentum and campus network reach to amplify coding contests and student spotlights.",
+      "skills": [
+        "Campus Reach",
+        "Team Energy",
+        "Community"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 1
+    },
+    {
+      "id": 17,
+      "name": "Pawan Mamidi",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Pawan Mamidi.jpg",
+      "linkedin": "https://www.linkedin.com/in/pawan-mamidi-375838275",
+      "github": "",
+      "instagram": "https://instagram.com/s_o_l_o_union",
+      "bio": "People-first coordinator energized by lively crowd engagement, stage energy, and smooth event management.",
+      "skills": [
+        "Leadership",
+        "Management",
+        "Crowd Engagement"
+      ],
+      "contributions": 1,
+      "projects": 0,
+      "experience_months": 2
+    },
+    {
+      "id": 21,
+      "name": "Rishi Baratam",
+      "role": "Marketing Manager",
+      "department": "Marketing",
+      "is_lead": false,
+      "email": "",
+      "photo": "./assets/team/Rishi Baratam.jpg",
+      "linkedin": "https://www.linkedin.com/in/baratam-rishi-86b632260/",
+      "github": "https://github.com/Baratam-rishi",
+      "instagram": "https://www.instagram.com/rishi_14_07/",
+      "bio": "From Visakhapatnam\u2014merges Kotlin/UI engineering with digital marketing intuition so every launch lands with impact.",
+      "skills": [
+        "Kotlin",
+        "UI/UX",
+        "Digital Marketing",
+        "Python",
+        "Java"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 1
+    },
+    {
+      "id": 7,
+      "name": "Souptik Saha",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "souptik.22bce9012@vitapstudent.ac.in",
+      "photo": "./assets/team/Souptik Saha.jpg",
+      "linkedin": "https://www.linkedin.com/in/souptik-saha-60433b251/",
+      "github": "https://github.com/CosmicSoup",
+      "instagram": "https://www.instagram.com/cosmic_soup_sh_002/",
+      "bio": "Focused builder who breaks ambitious design and video editing tasks into tight sprints with relentless consistency.",
+      "skills": [
+        "Video Editing",
+        "Design Systems",
+        "Sprint Execution"
+      ],
+      "contributions": 1,
+      "projects": 1,
+      "experience_months": 2
+    },
+    {
+      "id": 18,
+      "name": "Akshaya Korrapati",
+      "role": "Event Manager",
+      "department": "Events",
+      "is_lead": false,
+      "email": "akshaya.22bce8964@vitapstudent.ac.in",
+      "photo": "./assets/team/Akshaya Korrapati.jpg",
+      "linkedin": "https://www.linkedin.com/in/akshaya-korrapati-b4215a257",
+      "github": "https://github.com/AkshayaKorrapati",
+      "instagram": "https://instagram.com/akshayakorrapati",
+      "bio": "Calm under pressure and fast to adapt\u2014keeps multi-track workshops and hackathon schedules running like clockwork.",
+      "skills": [
+        "Organization",
+        "Problem Solving",
+        "Event Ops"
+      ],
+      "contributions": 0,
+      "projects": 0,
+      "experience_months": 0
+    },
+    {
+      "id": 9,
+      "name": "Harsh Nandal",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "harsh.22bce8095@vitapstudent.ac.in",
+      "photo": "./assets/team/Harsh Nandal.jpg",
+      "linkedin": "https://www.linkedin.com/in/harsh-nandal-366594273/",
+      "github": "https://github.com/harshnandal981",
+      "instagram": "https://www.instagram.com/22bce8095/",
+      "bio": "VIT-AP student driven by analytical problem solving, communication, and building meaningful visual experiences.",
+      "skills": [
+        "Communication",
+        "Leadership",
+        "Analytical",
+        "Problem Solving"
+      ],
+      "contributions": 0,
+      "projects": 0,
+      "experience_months": 0
+    },
+    {
+      "id": 12,
+      "name": "Kishore Kumar",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "kishore.22bce8214@vitapstudent.ac.in",
+      "photo": "./assets/team/Kishore Kumar.jpg",
+      "linkedin": "https://www.linkedin.com/in/kishore-kumar-r-b2949b270/",
+      "github": "https://github.com/kishore2204",
+      "instagram": "https://www.instagram.com/kishore._.10110/",
+      "bio": "Creative thinker building across Python, Java, MySQL, and Flutter with a strong focus on crisp design management.",
+      "skills": [
+        "Python",
+        "Java",
+        "MySQL",
+        "Flutter",
+        "Creative"
+      ],
+      "contributions": 0,
+      "projects": 0,
+      "experience_months": 1
+    },
+    {
+      "id": 10,
+      "name": "Sai Pranathi Thirakala",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "pranathi.22bcb7210@vitapstudent.ac.in",
+      "photo": "./assets/team/Sai Pranathi Thirakala.jpg",
+      "linkedin": "https://www.linkedin.com/in/sai-pranathi-thirakala-478569281",
+      "github": "https://github.com/SaiPranathigithub",
+      "instagram": "https://instagram.com/pranathi_.477",
+      "bio": "CSBS student passionate about educational design, collaborative teamwork, and thoughtful user-centered communication.",
+      "skills": [
+        "Teamwork",
+        "Communication",
+        "Negotiation",
+        "Design"
+      ],
+      "contributions": 0,
+      "projects": 1,
+      "experience_months": 0
+    },
+    {
+      "id": 11,
+      "name": "Tejaswi Cherukumalli",
+      "role": "Designer",
+      "department": "Design",
+      "is_lead": false,
+      "email": "tejaswi.22bce7954@vitapstudent.ac.in",
+      "photo": "./assets/team/Tejaswi Cherukumalli.jpg",
+      "linkedin": "https://www.linkedin.com/in/tejaswi-cherukumalli-b12333293",
+      "github": "https://github.com/Tejaswichgithub",
+      "instagram": "https://instagram.com/tejaswi_cherukumalli",
+      "bio": "CSE core student exploring drawing, photography, video editing, and expressive digital design.",
+      "skills": [
+        "Illustration",
+        "Video Editing",
+        "Photography",
+        "Creativity"
+      ],
+      "contributions": 0,
+      "projects": 0,
+      "experience_months": 0
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "title": "Frontend & Creative Developer",
+      "department": "Technology",
+      "summary": "Craft kinetic chapter websites, interactive coding tools, and WebGL/GSAP event experiences.",
+      "tags": [
+        "React / JS",
+        "Three.js",
+        "UI Motion"
+      ],
+      "openings": 3,
+      "is_open": 1
+    },
+    {
+      "id": 2,
+      "title": "Event Manager",
+      "department": "Events",
+      "summary": "Orchestrate hackathons, speaker keynotes, venue logistics, and seamless participant flows.",
+      "tags": [
+        "Multilingual",
+        "Leadership",
+        "Operations"
+      ],
+      "openings": 2,
+      "is_open": 1
+    },
+    {
+      "id": 3,
+      "title": "Visual & UI/UX Designer",
+      "department": "Design",
+      "summary": "Shape editorial posters, campaign identities, Figma systems, and motion assets for releases.",
+      "tags": [
+        "Figma",
+        "Typography",
+        "Branding"
+      ],
+      "openings": 2,
+      "is_open": 1
+    },
+    {
+      "id": 4,
+      "title": "DSA Mentor & Problem Setter",
+      "department": "Technology",
+      "summary": "Author original contest problems, run doubt-solving pods, and guide 100-Day DSA streaks.",
+      "tags": [
+        "C++ / Java",
+        "Algorithms",
+        "Mentoring"
+      ],
+      "openings": 3,
+      "is_open": 1
+    }
+  ],
+  "gallery": [
+    {
+      "src": "./assets/gallery/home-1.jpg",
+      "caption": "Main Campus Keynote Night",
+      "year": "2024"
+    },
+    {
+      "src": "./assets/gallery/1.jpg",
+      "caption": "Geekathon Build Floor",
+      "year": "2024"
+    },
+    {
+      "src": "./assets/gallery/2.jpg",
+      "caption": "DSA Sprint Mentorship",
+      "year": "2024"
+    },
+    {
+      "src": "./assets/gallery/3.jpg",
+      "caption": "Winter Tech Fireside",
+      "year": "2024"
+    },
+    {
+      "src": "./assets/gallery/4.jpg",
+      "caption": "Freshmen Chapter Induction",
+      "year": "2023"
+    },
+    {
+      "src": "./assets/gallery/5.jpg",
+      "caption": "Open-Source PR Jam",
+      "year": "2023"
+    },
+    {
+      "src": "./assets/gallery/6.jpg",
+      "caption": "Design & UI Critique Lab",
+      "year": "2023"
+    },
+    {
+      "src": "./assets/gallery/7.jpg",
+      "caption": "Late-Night Debugging Crew",
+      "year": "2023"
+    }
+  ],
+  "santa_landings": 183
+}

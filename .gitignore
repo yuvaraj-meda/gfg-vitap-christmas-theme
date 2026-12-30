@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Runtime SQLite database (auto-created & seeded on startup)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+
+# Secrets / environment
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

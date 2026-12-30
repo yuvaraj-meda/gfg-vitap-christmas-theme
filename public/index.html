@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFG × VIT-AP — Winter Edition 2026</title>
+  <meta name="description" content="GeeksforGeeks Student Chapter at VIT-AP University — A festive winter editorial experience featuring live events, real team, Three.js, interactive snow, and Santa." />
+  <link rel="icon" type="image/svg+xml" href="./assets/gfg-logo.svg" />
+
+  <!-- Editorial pairing inspired by PP® Fragment: Instrument Serif + JetBrains Mono + local Clash Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Local importmap for Three.js ES module & RGBELoader -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body data-snow="flurry">
+  <!-- Ambient Falling Snow Overlay (Canvas 2D) -->
+  <canvas id="ambient-snow" aria-hidden="true"></canvas>
+
+  <!-- Floating Interactive Santa & Reindeer Layer -->
+  <div id="santa-layer" aria-hidden="true">
+    <div id="santa-trail"></div>
+    <div id="santa-rig" title="Click anywhere and Santa lands there!">
+      <div id="santa-bubble">HO HO CODE!</div>
+      <!-- Bespoke festive vector sleigh + Santa + 2 leaping reindeer -->
+      <svg id="santa-svg" viewBox="0 0 210 78" width="168" height="62" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="noseGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff3b4f" stop-opacity="1"/>
+            <stop offset="55%" stop-color="#ff3b4f" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#ff3b4f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="sleighGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e13447"/>
+            <stop offset="100%" stop-color="#8f1624"/>
+          </linearGradient>
+          <linearGradient id="goldRunner" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f6df98"/>
+            <stop offset="50%" stop-color="#e7c873"/>
+            <stop offset="100%" stop-color="#b48a34"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Magical golden reins -->
+        <path d="M72 34 C96 42, 118 36, 134 31" stroke="#e7c873" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.9"/>
+        <path d="M72 37 C106 46, 146 39, 174 30" stroke="#e7c873" stroke-width="1.2" opacity="0.75"/>
+
+        <!-- Sleigh runner & scroll -->
+        <path d="M12 63 L64 63 C74 63, 79 56, 75 49" stroke="url(#goldRunner)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M22 63 L22 54 M52 63 L52 54" stroke="url(#goldRunner)" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Gift sack (GFG emerald & gold presents) -->
+        <rect x="16" y="34" width="14" height="14" rx="2" fill="#2f8d46" stroke="#e7c873" stroke-width="1"/>
+        <path d="M23 34 V48 M16 41 H30" stroke="#e7c873" stroke-width="1.3"/>
+        <rect x="24" y="29" width="11" height="11" rx="2" fill="#e7c873"/>
+        <path d="M29.5 29 V40 M24 34.5 H35" stroke="#c82838" stroke-width="1.3"/>
+
+        <!-- Santa body inside sleigh -->
+        <g id="santa-body">
+          <ellipse cx="47" cy="36" rx="9" ry="10" fill="#c82838"/>
+          <path d="M39 36 H55" stroke="#18201c" stroke-width="2.4"/>
+          <rect x="45.5" y="34" width="3.5" height="4" rx="0.6" stroke="#e7c873" stroke-width="1"/>
+          <!-- Head & fluffy beard -->
+          <circle cx="48" cy="23" r="6" fill="#ffd8be"/>
+          <path d="M42.5 24 C43 32, 53 32, 53.5 24 C50.5 26, 45.5 26, 42.5 24Z" fill="#f7faf8"/>
+          <!-- Eyes -->
+          <circle cx="50" cy="21.5" r="0.9" fill="#1b1b1b"/>
+          <!-- Santa Hat -->
+          <path d="M41.5 19.5 C42 12, 50 9, 55 15 L48 16 Z" fill="#c82838"/>
+          <rect x="40.5" y="17.8" width="12.5" height="3.2" rx="1.6" fill="#ffffff"/>
+          <circle cx="41" cy="12" r="2.6" fill="#ffffff"/>
+          <!-- Waving glove -->
+          <path d="M54 32 L63 26" stroke="#c82838" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="64.5" cy="25" r="2.6" fill="#f7faf8"/>
+        </g>
+
+        <!-- Sleigh hull -->
+        <path d="M12 41 L34 41 C37 41, 39 45, 44 45 L62 45 C68 45, 72 39, 73 35 C75 37, 74 47, 67 54 L22 55 C14 55, 11 49, 12 41 Z" fill="url(#sleighGrad)" stroke="#f6df98" stroke-width="1.3"/>
+        <path d="M15 47 H66" stroke="#e7c873" stroke-width="1" opacity="0.65"/>
+
+        <!-- Rear Reindeer (Dasher) -->
+        <g class="reindeer reindeer-back" transform="translate(110, 12)">
+          <!-- Legs -->
+          <path d="M12 31 L5 42 M15 32 L11 44 M27 31 L34 42 M30 30 L38 38" stroke="#8a5a38" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="21" cy="26" rx="13" ry="6.8" fill="#a86f46"/>
+          <ellipse cx="22" cy="29" rx="7" ry="3" fill="#cfa07a" opacity="0.6"/>
+          <!-- Tail -->
+          <circle cx="8" cy="23" r="2.3" fill="#f4efe8"/>
+          <!-- Neck & Head -->
+          <path d="M29 24 L35 12 L42 13 L40 19 L34 19" fill="#a86f46"/>
+          <ellipse cx="38" cy="14" rx="5.2" ry="3.3" fill="#b47a4f"/>
+          <!-- Antlers -->
+          <path d="M35 11 L32 3 M33 6 L29 5 M37 10 L39 2 M38 6 L42 4" stroke="#633c20" stroke-width="1.4" stroke-linecap="round"/>
+          <!-- Collar bell -->
+          <path d="M30 22 Q34 25 36 20" stroke="#2f8d46" stroke-width="2.2" fill="none"/>
+          <circle cx="34.5" cy="23.5" r="1.7" fill="#e7c873"/>
+        </g>
+
+        <!-- Lead Reindeer (Rudolph with blinking ruby nose!) -->
+        <g class="reindeer reindeer-lead" transform="translate(152, 6)">
+          <!-- Legs -->
+          <path d="M12 31 L4 41 M15 32 L10 44 M27 31 L36 42 M30 30 L40 37" stroke="#7d4f30" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="21" cy="26" rx="13.5" ry="7" fill="#9c643c"/>
+          <ellipse cx="22" cy="29" rx="7" ry="3" fill="#c99870" opacity="0.6"/>
+          <!-- Tail -->
+          <circle cx="7.5" cy="23" r="2.4" fill="#f4efe8"/>
+          <!-- Neck & Head -->
+          <path d="M29 24 L36 11 L44 13 L42 19 L34 19" fill="#9c643c"/>
+          <ellipse cx="39" cy="14" rx="5.4" ry="3.4" fill="#b07348"/>
+          <!-- Antlers -->
+          <path d="M36 11 L33 2 M34 6 L29 4 M38 10 L41 1 M39 6 L44 4" stroke="#5b351b" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Collar bell -->
+          <path d="M30 22 Q34 25 37 20" stroke="#c82838" stroke-width="2.2" fill="none"/>
+          <circle cx="35" cy="23.5" r="1.8" fill="#e7c873"/>
+          <!-- Rudolph glowing nose -->
+          <circle class="rudolph-glow" cx="45" cy="14.2" r="8" fill="url(#noseGlow)"/>
+          <circle cx="44.8" cy="14.2" r="2.4" fill="#ff3b4f"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Minimal Architectural Top Bar -->
+  <header class="site-header" id="top-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-lockup" data-scroll-to="#home" aria-label="GFG VIT-AP Home">
+        <span class="gfg-logo-wrap">
+          <img src="./assets/gfg-logo.svg" alt="GeeksforGeeks official logo" class="gfg-logo" />
+        </span>
+        <span class="brand-meta">
+          <span class="brand-name">GFG × VIT-AP</span>
+          <span class="brand-sub">WINTER EDITION ’26</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#about" data-scroll-to="#about"><span>01</span> About</a>
+        <a href="#events" data-scroll-to="#events"><span>02</span> Events</a>
+        <a href="#flashback" data-scroll-to="#flashback"><span>03</span> Flashback</a>
+        <a href="#team" data-scroll-to="#team"><span>04</span> Team</a>
+        <a href="#join" data-scroll-to="#join"><span>05</span> Join</a>
+        <a href="#contact" data-scroll-to="#contact"><span>06</span> Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="util-btn" id="snow-toggle" title="Cycle snowfall intensity">
+          <span class="dot"></span>
+          <span id="snow-label">SNOW: FLURRY</span>
+        </button>
+        <button class="util-btn util-icon" id="shake-snow" title="Shake snowglobe & summon Santa">
+          ✦
+        </button>
+        <button class="util-btn util-admin" id="open-admin" title="Open chapter admin console">
+          ADMIN
+        </button>
+        <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#about" data-scroll-to="#about">01 / About</a>
+    <a href="#events" data-scroll-to="#events">02 / Events</a>
+    <a href="#flashback" data-scroll-to="#flashback">03 / Flashback</a>
+    <a href="#team" data-scroll-to="#team">04 / Team</a>
+    <a href="#join" data-scroll-to="#join">05 / Join Us</a>
+    <a href="#contact" data-scroll-to="#contact">06 / Contact</a>
+  </div>
+
+  <main>
+    <!-- =================================================================
+         SECTION 01 — MONUMENTAL HERO (Three.js + Poly Haven HDRI Stage)
+    ================================================================== -->
+    <section id="home" class="hero-section">
+      <canvas id="three-hero" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-shell">
+        <div class="hero-meta-strip">
+          <span class="mono-pill"><span class="live-dot"></span> OFFICIAL STUDENT CHAPTER</span>
+          <span class="mono-coord">16.4971° N, 80.4992° E — AMARAVATI, IN</span>
+          <span class="mono-pill berry">❄ WINTER SOLSTICE ’26</span>
+        </div>
+
+        <div class="hero-headline-block">
+          <div class="hero-kicker">
+            <span class="line-rule"></span>
+            <span>GeeksforGeeks × Vellore Institute of Technology — AP</span>
+          </div>
+          <h1 class="hero-display">
+            <span class="hero-row"><span class="reveal-line">Code</span> <em class="serif-accent">Winter</em></span>
+            <span class="hero-row hero-row-indent">
+              <span class="gfg-inline-badge"><img src="./assets/gfg-logo.svg" alt="GFG" /></span>
+              <span class="reveal-line">Fragments</span>
+            </span>
+          </h1>
+          <div class="hero-bottom-grid">
+            <p class="hero-lead">
+              Your tech journey begins here — where <strong>algorithms meet artistry</strong>,
+              snow settles on every card, and <strong>Santa flies straight to wherever you touch</strong>.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-emerald" data-scroll-to="#events">
+                Explore Events <span class="btn-arrow">↗</span>
+              </button>
+              <button class="btn btn-ghost" data-scroll-to="#join">
+                Join Chapter
+              </button>
+              <p class="hint-santa">
+                <span class="spark">✦</span> Tip: Click or touch any card — Santa lands right there.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Fragment Stats Bar -->
+        <div class="stats-fragment-grid">
+          <article class="stat-card snow-card" data-snow-height="11">
+            <span class="frag-idx">A.01</span>
+            <div class="stat-num" id="stat-events">06</div>
+            <div class="stat-label">Season Events</div>
+          </article>
+          <article class="stat-card snow-card" data-snow-height="13">
+            <span class="frag-idx">A.02</span>
+            <div class="stat-num" id="stat-members">23</div>
+            <div class="stat-label">Core Builders</div>
+          </article>
+          <article class="stat-card snow-card" data-snow-height="10">
+            <span class="frag-idx">A.03</span>
+            <div class="stat-num" id="stat-regs">00</div>
+            <div class="stat-label">Live Registrations</div>
+          </article>
+          <article class="stat-card snow-card stat-card-berry" data-snow-height="12">
+            <span class="frag-idx">A.04</span>
+            <div class="stat-num" id="stat-santa">148</div>
+            <div class="stat-label">Santa Landings</div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Kinetic Marquee Ticker (PP Fragment rhythm) -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>GEEKSFORGEEKS × VIT-AP</span><em>✦</em>
+          <span>WINTER GEEKATHON 2026</span><em>❄</em>
+          <span>INNOVATION · COLLABORATION · EDUCATION</span><em>✦</em>
+          <span>DSA 100 DAYS</span><em>❄</em>
+          <span>CODE · CONNECT · SHIP</span><em>✦</em>
+          <span>GEEKSFORGEEKS × VIT-AP</span><em>✦</em>
+          <span>WINTER GEEKATHON 2026</span><em>❄</em>
+          <span>INNOVATION · COLLABORATION · EDUCATION</span><em>✦</em>
+          <span>DSA 100 DAYS</span><em>❄</em>
+          <span>CODE · CONNECT · SHIP</span><em>✦</em>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 02 — ABOUT & LEADERSHIP (Fragment Editorial Grid)
+    ================================================================== -->
+    <section id="about" class="section-block">
+      <div class="section-header">
+        <div class="section-index">01 / CHAPTER MANIFESTO</div>
+        <h2 class="section-title">
+          Building a <em class="serif-accent">vibrant</em> tech culture across campus.
+        </h2>
+      </div>
+
+      <div class="about-bento">
+        <article class="bento-card bento-wide snow-card" data-snow-height="14">
+          <div class="frag-top">
+            <span class="frag-idx">01.A — OVERVIEW</span>
+            <span class="frag-chip emerald">OFFICIAL CHAPTER</span>
+          </div>
+          <p class="bento-copy">
+            Welcome to the <span class="text-emerald">VIT-AP GeeksforGeeks Chapter</span> —
+            a student-led collective of programmers, designers, and engineers exploring
+            computer science, problem-solving, and open-source craft. Backed by the global
+            GeeksforGeeks network, our mission is simple: turn curiosity into shipped work.
+          </p>
+          <div class="bento-photo-strip">
+            <img src="./assets/gallery/bg1.jpg" alt="GFG VIT-AP community event" loading="lazy" />
+            <div class="photo-caption">
+              <span>WINTER ARCHIVE</span>
+              <span>“Code, Connect, Collaborate.”</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card snow-card" data-snow-height="12">
+          <div class="frag-top">
+            <span class="frag-idx">01.B — PARTNERSHIP</span>
+            <img src="./assets/gfg-logo.svg" alt="GFG mark" class="mini-gfg" />
+          </div>
+          <h3 class="bento-title">Direct access to the <em class="serif-accent">global</em> GFG ecosystem.</h3>
+          <ul class="editorial-list">
+            <li><span>01</span> Industry expert tech talks & keynotes</li>
+            <li><span>02</span> Competitive programming & placement mocks</li>
+            <li><span>03</span> Verified workshops & certification tracks</li>
+            <li><span>04</span> Collaborative open-source repositories</li>
+          </ul>
+          <a href="https://github.com/GFGVITAP" target="_blank" rel="noopener" class="inline-link">
+            Explore @GFGVITAP on GitHub ↗
+          </a>
+        </article>
+
+        <article class="bento-card bento-leader snow-card" data-snow-height="13">
+          <div class="frag-top">
+            <span class="frag-idx">01.C — STEWARDSHIP</span>
+            <span class="frag-chip gold">VIT-AP</span>
+          </div>
+          <div class="leader-stack">
+            <div class="leader-item">
+              <div class="leader-initials">SI</div>
+              <div>
+                <div class="leader-name">Dr. Siddique Ibrahim Peer Mohammed</div>
+                <div class="leader-role">Faculty Coordinator · VIT-AP University</div>
+                <p class="leader-note">Guiding student-led innovation, research culture, and academic-industry bridges for the chapter.</p>
+              </div>
+            </div>
+            <div class="leader-divider"></div>
+            <div class="leader-item">
+              <div class="leader-initials emerald">JR</div>
+              <div>
+                <div class="leader-name">J Venkata Lakshmi Sai Rohith</div>
+                <div class="leader-role">Chapter President · GFG × VIT-AP</div>
+                <p class="leader-note">Leading a multidisciplinary team of engineers, designers, and organizers across campus.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card bento-quote snow-card" data-snow-height="11">
+          <div class="frag-top">
+            <span class="frag-idx">01.D — ETHOS</span>
+            <span class="frag-chip berry">❄</span>
+          </div>
+          <blockquote class="fragment-quote">
+            “We don’t work together because we have to — we work together because we
+            <em class="serif-accent text-emerald">want to.</em>”
+          </blockquote>
+          <div class="quote-foot">
+            <span>~100 ACTIVE CHAPTER MEMBERS</span>
+            <span>EST. VIT-AP AMARAVATI</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4 Core Pillars (Fragment Hover Invert) -->
+      <div class="pillars-grid">
+        <article class="pillar-card snow-card" data-snow-height="12">
+          <span class="pillar-num">P.01</span>
+          <div class="pillar-icon">⌘</div>
+          <h3>Coding Challenges</h3>
+          <p>Timed contests & festive code sprints designed to sharpen algorithmic reflexes under real interview pressure.</p>
+        </article>
+        <article class="pillar-card snow-card" data-snow-height="11">
+          <span class="pillar-num">P.02</span>
+          <div class="pillar-icon">◈</div>
+          <h3>Networking Mastery</h3>
+          <p>Meet builders, mentors, alumni, and engineers who share an obsession for shipping clean, durable software.</p>
+        </article>
+        <article class="pillar-card snow-card" data-snow-height="13">
+          <span class="pillar-num">P.03</span>
+          <div class="pillar-icon">⟠</div>
+          <h3>DSA Mastery</h3>
+          <p>Structured 100-Day tracks covering graphs, DP, trees, and system intuition backed by GFG practice sheets.</p>
+        </article>
+        <article class="pillar-card snow-card" data-snow-height="10">
+          <span class="pillar-num">P.04</span>
+          <div class="pillar-icon">✦</div>
+          <h3>Tech Workshops</h3>
+          <p>Hands-on bootcamps across WebGL, Full-Stack, AI/ML, and Git open-source collaboration.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 03 — EVENTS (Backend-driven + Live Registration)
+    ================================================================== -->
+    <section id="events" class="section-block">
+      <div class="section-header section-header-row">
+        <div>
+          <div class="section-index">02 / LIVE CALENDAR</div>
+          <h2 class="section-title">
+            Discover what’s <em class="serif-accent">happening.</em>
+          </h2>
+        </div>
+        <div class="filter-bar" id="event-filters">
+          <button class="filter-chip active" data-cat="all">All</button>
+          <button class="filter-chip" data-cat="Hackathon">Hackathon</button>
+          <button class="filter-chip" data-cat="Contest">Contest</button>
+          <button class="filter-chip" data-cat="Workshop">Workshop</button>
+          <button class="filter-chip" data-cat="Keynote">Keynote</button>
+          <button class="filter-chip" data-cat="Community">Community</button>
+          <button class="filter-chip" data-cat="Open Source">Open Source</button>
+        </div>
+      </div>
+
+      <div class="events-grid" id="events-grid">
+        <!-- Populated dynamically from GET /api/events -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 04 — FLASHBACK GALLERY (Asymmetric Editorial Bento)
+    ================================================================== -->
+    <section id="flashback" class="section-block">
+      <div class="section-header section-header-row">
+        <div>
+          <div class="section-index">03 / FLASHBACK ARCHIVE</div>
+          <h2 class="section-title">
+            Moments from the <em class="serif-accent">build floor.</em>
+          </h2>
+        </div>
+        <a href="https://www.instagram.com/geeksforgeeks_vitap/" target="_blank" rel="noopener" class="inline-link">
+          Follow @geeksforgeeks_vitap ↗
+        </a>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated dynamically from GET /api/gallery -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 05 — TEAM (All 23 Real Members + Department Search)
+    ================================================================== -->
+    <section id="team" class="section-block">
+      <div class="section-header section-header-row">
+        <div>
+          <div class="section-index">04 / THE COLLECTIVE</div>
+          <h2 class="section-title">
+            Meet the <em class="serif-accent">team.</em>
+          </h2>
+        </div>
+        <div class="team-controls">
+          <input type="search" id="team-search" class="mono-input" placeholder="Search member or skill..." aria-label="Search team members" />
+        </div>
+      </div>
+
+      <div class="filter-bar team-filter-bar" id="team-filters">
+        <button class="filter-chip active" data-dept="all">All (23)</button>
+        <button class="filter-chip" data-dept="Technology">Technology</button>
+        <button class="filter-chip" data-dept="Design">Design</button>
+        <button class="filter-chip" data-dept="Events">Events</button>
+        <button class="filter-chip" data-dept="Marketing">Marketing</button>
+        <button class="filter-chip" data-dept="Content">Content</button>
+      </div>
+
+      <div class="team-grid" id="team-grid">
+        <!-- Populated dynamically from GET /api/team -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 06 — JOIN US / RECRUITING (Backend Applications)
+    ================================================================== -->
+    <section id="join" class="section-block">
+      <div class="section-header section-header-row">
+        <div>
+          <div class="section-index">05 / OPEN POSITIONS</div>
+          <h2 class="section-title">
+            Be part of the <em class="serif-accent">winter crew.</em>
+          </h2>
+        </div>
+        <span class="mono-pill emerald"><span class="live-dot"></span> RECRUITING NOW</span>
+      </div>
+
+      <div class="roles-grid" id="roles-grid">
+        <!-- Populated dynamically from GET /api/roles -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 07 — CONNECT, NEWSLETTER & CONTACT (Working Backend)
+    ================================================================== -->
+    <section id="contact" class="section-block contact-section">
+      <div class="section-header">
+        <div class="section-index">06 / DISPATCH & CONTACT</div>
+        <h2 class="section-title">
+          Say <em class="serif-accent">hello,</em> ship with us.
+        </h2>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Left column: Socials + WhatsApp + Newsletter -->
+        <div class="contact-side">
+          <article class="bento-card snow-card" data-snow-height="12">
+            <div class="frag-top">
+              <span class="frag-idx">06.A — CHANNELS</span>
+              <span class="frag-chip emerald">LIVE</span>
+            </div>
+            <p class="side-copy">Plug into daily coding drops, contest reminders, keynotes, and open-source repos.</p>
+            <div class="social-links-grid">
+              <a href="https://www.instagram.com/geeksforgeeks_vitap/" target="_blank" rel="noopener" class="social-tile">Instagram <span>↗</span></a>
+              <a href="https://www.linkedin.com/company/geeks-for-geeks-vitap/" target="_blank" rel="noopener" class="social-tile">LinkedIn <span>↗</span></a>
+              <a href="https://github.com/GFGVITAP" target="_blank" rel="noopener" class="social-tile">GitHub <span>↗</span></a>
+              <a href="https://www.youtube.com/@GFGVIT-AP" target="_blank" rel="noopener" class="social-tile">YouTube <span>↗</span></a>
+            </div>
+            <a href="https://chat.whatsapp.com/DE1CnFnpOKP19n3l20ztz7" target="_blank" rel="noopener" class="btn btn-outline-emerald full-btn">
+              Join WhatsApp Daily Texts ↗
+            </a>
+          </article>
+
+          <article class="bento-card snow-card newsletter-card" data-snow-height="13">
+            <div class="frag-top">
+              <span class="frag-idx">06.B — WINTER DISPATCH</span>
+              <span class="frag-chip gold">NEWSLETTER</span>
+            </div>
+            <h3 class="bento-title">Get cool <em class="serif-accent">coding</em> stuff.</h3>
+            <p class="side-copy">Curated DSA sheets, hackathon alerts, and GFG VIT-AP releases — zero spam.</p>
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <input type="email" id="newsletter-email" required placeholder="you@vitapstudent.ac.in" aria-label="Email address" />
+              <button type="submit" class="btn btn-emerald">Subscribe</button>
+            </form>
+            <p class="form-feedback" id="newsletter-feedback" role="status"></p>
+          </article>
+        </div>
+
+        <!-- Right column: Contact form -->
+        <article class="bento-card snow-card contact-form-card" data-snow-height="15">
+          <div class="frag-top">
+            <span class="frag-idx">06.C — DIRECT MESSAGE</span>
+            <span class="frag-chip berry">DB PERSISTED</span>
+          </div>
+          <h3 class="bento-title">Contact the <em class="serif-accent">chapter desk.</em></h3>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <label>
+                <span>First Name *</span>
+                <input type="text" id="cf-first" required placeholder="Aarav" />
+              </label>
+              <label>
+                <span>Last Name</span>
+                <input type="text" id="cf-last" placeholder="Sharma" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Email *</span>
+                <input type="email" id="cf-email" required placeholder="name.reg@vitapstudent.ac.in" />
+              </label>
+              <label>
+                <span>Phone</span>
+                <input type="tel" id="cf-phone" placeholder="+91 98765 43210" />
+              </label>
+            </div>
+            <label>
+              <span>School / Department *</span>
+              <input type="text" id="cf-dept" required placeholder="SCOPE / SENSE / SAS / VSB" value="SCOPE" />
+            </label>
+            <label>
+              <span>How would you like to collaborate or contribute? *</span>
+              <textarea id="cf-msg" rows="4" required placeholder="Tell us about your project, idea, question, or interest in joining..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-emerald full-btn">
+              Send Message <span>↗</span>
+            </button>
+            <p class="form-feedback" id="contact-feedback" role="status"></p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="./assets/gfg-logo.svg" alt="GeeksforGeeks" class="footer-gfg" />
+        <p class="footer-tagline">“Innovation. Collaboration. Education.”</p>
+      </div>
+      <div class="footer-meta">
+        <div>
+          <span class="foot-label">STACK</span>
+          <span class="foot-val">Three.js · GSAP · Lenis · Poly Haven · Starlette</span>
+        </div>
+        <div>
+          <span class="foot-label">ASSETS</span>
+          <span class="foot-val">Poly Haven <em>winter_evening</em> HDRI & <em>snow_02</em> PBR</span>
+        </div>
+        <div>
+          <span class="foot-label">ORIGINAL REPO</span>
+          <a href="https://github.com/GFGVITAP/website" target="_blank" rel="noopener" class="foot-val link">github.com/GFGVITAP/website ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GeeksforGeeks × VIT-AP Student Chapter — Winter Edition</span>
+      <span>Built with ❄ & care in Amaravati, Andhra Pradesh</span>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       MODALS & DRAWERS
+  ================================================================== -->
+  <!-- Event Registration Modal -->
+  <div class="modal-backdrop" id="event-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+      <button class="modal-close" data-close="event-modal" aria-label="Close">✕</button>
+      <span class="frag-idx" id="event-modal-cat">EVENT REGISTRATION</span>
+      <h3 class="modal-title" id="event-modal-title">Register</h3>
+      <p class="modal-sub" id="event-modal-meta"></p>
+      <form id="event-reg-form" class="modal-form" novalidate>
+        <input type="hidden" id="reg-event-id" />
+        <label><span>Full Name *</span><input type="text" id="reg-name" required placeholder="Your full name" /></label>
+        <div class="form-row">
+          <label><span>Reg. Number *</span><input type="text" id="reg-no" required placeholder="23BCE7001" /></label>
+          <label><span>Year</span>
+            <select id="reg-year">
+              <option>1st Year</option>
+              <option selected>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label><span>Email *</span><input type="email" id="reg-email" required placeholder="name@vitapstudent.ac.in" /></label>
+          <label><span>Branch</span><input type="text" id="reg-branch" value="CSE" placeholder="CSE / ECE / CSBS" /></label>
+        </div>
+        <button type="submit" class="btn btn-emerald full-btn">Confirm Seat ↗</button>
+        <p class="form-feedback" id="reg-feedback"></p>
+      </form>
+      <div id="reg-pass-box" class="pass-box" hidden>
+        <span class="frag-idx">DIGITAL ENTRY PASS</span>
+        <div class="pass-code" id="reg-pass-code">GFG-DEC-000000</div>
+        <p id="reg-pass-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member Profile Modal -->
+  <div class="modal-backdrop" id="member-modal" aria-hidden="true">
+    <div class="modal-card modal-member" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="member-modal" aria-label="Close">✕</button>
+      <div id="member-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Join / Apply Modal -->
+  <div class="modal-backdrop" id="apply-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="apply-modal" aria-label="Close">✕</button>
+      <span class="frag-idx">CHAPTER APPLICATION</span>
+      <h3 class="modal-title" id="apply-modal-title">Apply</h3>
+      <form id="apply-form" class="modal-form" novalidate>
+        <input type="hidden" id="apply-role-id" />
+        <input type="hidden" id="apply-dept" />
+        <div class="form-row">
+          <label><span>Full Name *</span><input type="text" id="apply-name" required placeholder="Your full name" /></label>
+          <label><span>Reg. No *</span><input type="text" id="apply-regno" required placeholder="24BCE8012" /></label>
+        </div>
+        <label><span>VIT-AP Email *</span><input type="email" id="apply-email" required placeholder="name@vitapstudent.ac.in" /></label>
+        <label><span>GitHub / Portfolio / LinkedIn</span><input type="url" id="apply-portfolio" placeholder="https://github.com/you" /></label>
+        <label><span>Why should you join this wing? *</span><textarea id="apply-pitch" rows="3" required placeholder="Share your experience, projects, or what excites you..."></textarea></label>
+        <button type="submit" class="btn btn-emerald full-btn">Submit Application ↗</button>
+        <p class="form-feedback" id="apply-feedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" aria-hidden="true">
+    <div class="lightbox-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close="lightbox-modal" aria-label="Close">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Admin Console Drawer -->
+  <aside class="admin-drawer" id="admin-drawer" aria-hidden="true">
+    <div class="admin-head">
+      <div>
+        <span class="frag-idx">CHAPTER BACKEND</span>
+        <h3>Admin Console</h3>
+      </div>
+      <button class="modal-close static" id="close-admin" aria-label="Close admin">✕</button>
+    </div>
+
+    <div id="admin-login-view" class="admin-body">
+      <p class="side-copy">Sign in to inspect live SQLite registrations, applications, contact messages, newsletter subscribers, and manage events.</p>
+      <p class="demo-hint">Demo passcode: <code>gfg-winter-2026</code></p>
+      <form id="admin-login-form" class="modal-form">
+        <label><span>Passcode</span><input type="password" id="admin-pass" placeholder="Enter chapter passcode" /></label>
+        <button type="submit" class="btn btn-emerald full-btn">Unlock Console</button>
+        <p class="form-feedback" id="admin-login-feedback"></p>
+      </form>
+    </div>
+
+    <div id="admin-dash-view" class="admin-body" hidden>
+      <div class="admin-tabs">
+        <button class="filter-chip active" data-atab="events">Events</button>
+        <button class="filter-chip" data-atab="regs">Regs</button>
+        <button class="filter-chip" data-atab="apps">Apps</button>
+        <button class="filter-chip" data-atab="msgs">Msgs</button>
+        <button class="filter-chip" data-atab="subs">Subs</button>
+      </div>
+
+      <div id="admin-tab-content" class="admin-tab-content"></div>
+
+      <form id="admin-new-event-form" class="admin-create-form">
+        <span class="frag-idx">+ CREATE NEW EVENT</span>
+        <input type="text" id="ae-title" placeholder="Event title" required />
+        <div class="form-row">
+          <select id="ae-cat">
+            <option>Hackathon</option>
+            <option>Workshop</option>
+            <option>Contest</option>
+            <option>Keynote</option>
+            <option>Community</option>
+            <option>Open Source</option>
+          </select>
+          <input type="text" id="ae-date" placeholder="Jan 15, 2027" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="ae-venue" placeholder="AB-1 Seminar Hall" required />
+          <input type="number" id="ae-cap" value="150" min="10" max="2000" />
+        </div>
+        <textarea id="ae-desc" rows="2" placeholder="Short description"></textarea>
+        <button type="submit" class="btn btn-emerald full-btn">Publish Event</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Vendor Scripts: GSAP + ScrollTrigger + Lenis -->
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./vendor/lenis.min.js"></script>
+
+  <!-- Hybrid API Adapter (live backend locally/Render, seed.json + localStorage on GitHub Pages) -->
+  <script src="./js/api-fallback.js"></script>
+
+  <!-- App Modules -->
+  <script type="module" src="./js/three-scene.js"></script>
+  <script src="./js/snow-cards.js"></script>
+  <script src="./js/santa.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
