@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gfg-vitap-winter
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    plan: free
+    envVars:
+      - key: GFG_ADMIN_PASS
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.7
